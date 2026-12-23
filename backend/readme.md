@@ -208,45 +208,6 @@ http://127.0.0.1:8000/api/
 
 ---
 
-## Running Tests
-
-Make sure your virtual environment is activated and the PostgreSQL container is running before executing the tests.
-
-### 1. Activate the virtual environment
-
-**Windows**
-
-```bash
-env\Scripts\activate
-```
-
-**Linux / macOS**
-
-```bash
-source env/bin/activate
-```
-
-### 2. Run the test suite
-
-```bash
-python manage.py test tests.tests --verbosity=2
-```
-
-The `--verbosity=2` flag prints the pass/fail status of each individual test as it runs:
-
-```
-test_create_component (tests.tests.ComponentListViewTests) ... ok
-test_create_requires_auth (tests.tests.ComponentListViewTests) ... ok
-test_login_returns_tokens (tests.tests.LoginViewTests) ... ok
-test_register_success (tests.tests.RegisterViewTests) ... ok
-...
-----------------------------------------------------------------------
-Ran 42 tests in 9.957s
-OK
-```
-
----
-
 ## Admin Component Import
 
 The backend supports importing chemical components in bulk through the Django Admin interface using a ZIP file.
@@ -342,6 +303,46 @@ The CSV file must contain the following columns:
 **Note:** Simply placing `components.zip` inside the backend directory does not import components into the database. You must upload the ZIP through Django Admin.
 
 ---
+
+## Running Tests
+
+Make sure your virtual environment is activated and the PostgreSQL container is running before executing the tests.
+
+### 1. Activate the virtual environment
+
+**Windows**
+
+```bash
+env\Scripts\activate
+```
+
+**Linux / macOS**
+
+```bash
+source env/bin/activate
+```
+
+### 2. Run the test suite
+
+```bash
+python manage.py test tests.tests --verbosity=2
+```
+
+The `--verbosity=2` flag prints the pass/fail status of each individual test as it runs:
+
+```
+test_create_component (tests.tests.ComponentListViewTests) ... ok
+test_create_requires_auth (tests.tests.ComponentListViewTests) ... ok
+test_login_returns_tokens (tests.tests.LoginViewTests) ... ok
+test_register_success (tests.tests.RegisterViewTests) ... ok
+...
+----------------------------------------------------------------------
+Ran 42 tests in 9.957s
+OK
+```
+
+---
+
 
 ## Authentication
 
