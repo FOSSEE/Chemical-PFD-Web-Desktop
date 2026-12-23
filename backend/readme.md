@@ -18,6 +18,7 @@ Backend API for a **Chemical Process Flow Diagram (PFD)** system built with **Dj
   - [Environment Configuration](#environment-configuration)
   - [Setup](#setup)
   - [Running the Project](#running-the-project)
+  - [Admin Component Import](#admin-component-import)
   - [Running Tests](#running-tests)
   - [Authentication](#authentication)
   - [API Documentation](#api-documentation)
@@ -31,7 +32,6 @@ Backend API for a **Chemical Process Flow Diagram (PFD)** system built with **Dj
     - [4. Projects API](#4-projects-api)
       - [4.1 List \& Create Projects](#41-list--create-projects)
       - [4.2 Project Detail \& Update \& Delete](#42-project-detail--update--delete)
-  - [Admin Component Import](#admin-component-import)
   - [Authentication Flow Summary](#authentication-flow-summary)
 
 ---
@@ -244,6 +244,102 @@ test_register_success (tests.tests.RegisterViewTests) ... ok
 Ran 42 tests in 9.957s
 OK
 ```
+
+---
+
+## Admin Component Import
+
+The backend supports importing chemical components in bulk through the Django Admin interface using a ZIP file.
+
+### ZIP File Location
+
+Place the component ZIP file in the backend root directory:
+
+```text
+Chemical-PFD-Web-Desktop/
+└── backend/
+    ├── components.zip
+    ├── manage.py
+    ├── requirements.txt
+    ├── docker-compose.yml
+    ├── api/
+    └── ...
+```
+
+### Expected ZIP Structure
+
+The ZIP file must contain a `components` directory with a CSV file and corresponding SVG and PNG assets.
+
+```text
+components.zip
+└── components/
+    ├── components.csv
+    ├── svg/
+    │   └── component_name.svg
+    └── png/
+        └── component_name.png
+```
+
+The CSV file must contain the following columns:
+
+- `s_no`
+- `parent`
+- `name`
+- `legend`
+- `suffix`
+- `object`
+- `svg`
+- `png`
+- `grips`
+
+### Upload Instructions
+
+1. Start the PostgreSQL database:
+
+   ```bash
+   docker-compose up -d
+   ```
+
+2. Activate the Python virtual environment and install dependencies if required:
+
+   ```bash
+   source env/bin/activate
+   pip install -r requirements.txt
+   ```
+
+3. Apply database migrations:
+
+   ```bash
+   python manage.py migrate
+   ```
+
+4. Start the Django development server:
+
+   ```bash
+   python manage.py runserver
+   ```
+
+5. Open Django Admin:
+
+   `http://127.0.0.1:8000/admin/`
+
+6. Log in using your Django superuser credentials.
+
+7. Open the component ZIP upload page:
+
+   `http://127.0.0.1:8000/admin/api/component/upload-zip/`
+
+8. Select `components.zip` from the backend directory and click **Upload**.
+
+### Import Behaviour
+
+- Components with an existing `s_no` are updated.
+- Components with a new `s_no` are created.
+- SVG and PNG assets are imported when matching files are available.
+- Rows missing `name` or `s_no` are skipped.
+- Django Admin displays success or warning messages after processing.
+
+**Note:** Simply placing `components.zip` inside the backend directory does not import components into the database. You must upload the ZIP through Django Admin.
 
 ---
 
@@ -700,30 +796,6 @@ Authorization: Bearer <access_token>
     "message": "Project not found"
 }
 ```
-
----
-
-## Admin Component Import
-
-Components can be bulk imported via Django Admin using a ZIP file.
-
-**ZIP structure:**
-
-```
-components/
-├── components.csv
-├── svg/
-│   ├── component_1.svg
-│   └── component_2.svg
-└── png/
-    ├── component_1.png
-    └── component_2.png
-```
-
-1. Login to Django Admin (`/admin/`)  
-2. Go to **Components** → **Upload ZIP**  
-3. Upload the ZIP following the structure above  
-
 ---
 
 ## Authentication Flow Summary
