@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0-draft",
+  "project": {
+    "name": "sample_pfd_roundtrip",
+    "source": "desktop-task-2.5"
+  },
+  "canvas_state": {
+    "items": [
+      {
+        "id": 1,
+        "component_id": 101,
+        "label": "Feed-1",
+        "x": 0.0,
+        "y": 0.0,
+        "width": 100.0,
+        "height": 100.0,
+        "rotation": 0.0,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "sequence": 1,
+        "extra": {
+          "preserved_unknown_field": true
+        }
+      },
+      {
+        "id": 2,
+        "component_id": 102,
+        "label": "Product-1",
+        "x": 250.0,
+        "y": 0.0,
+        "width": 100.0,
+        "height": 100.0,
+        "rotation": 0.0,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "sequence": 2,
+        "extra": {
+          "preserved_unknown_field": true
+        }
+      }
+    ],
+    "connections": [
+      {
+        "id": 1,
+        "sourceItemId": 1,
+        "sourceGripIndex": 0,
+        "targetItemId": 2,
+        "targetGripIndex": 0,
+        "waypoints": [
+          {
+            "x": 100.0,
+            "y": 50.0
+          },
+          {
+            "x": 250.0,
+            "y": 50.0
+          }
+        ]
+      }
+    ],
+    "sequence_counter": 2
+  }
+}

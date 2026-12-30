@@ -1,4 +1,5 @@
 from collections import defaultdict, deque
+import math
 
 class GraphValidator:
 
@@ -24,11 +25,39 @@ class GraphValidator:
         for conn in self.connections:
             # ONLY process connection if both ends are currently ON the canvas
             if conn.start_component in self.components and conn.end_component in self.components:
+                if not self._is_connection_aligned(conn):
+                    continue
                 u = conn.start_component
                 v = conn.end_component
                 self.adj_list[u].append(v)
                 self.out_degree[u] += 1
                 self.in_degree[v] += 1
+
+    @staticmethod
+    def _is_connection_aligned(conn, tolerance=5.0):
+        path = getattr(conn, "path", None)
+        if not path or len(path) < 2:
+            return True
+
+        u = conn.start_component
+        v = conn.end_component
+        u_rect = getattr(u, "logical_rect", None)
+        v_rect = getattr(v, "logical_rect", None)
+        u_grip_fn = getattr(u, "get_logical_grip_position", None)
+        v_grip_fn = getattr(v, "get_logical_grip_position", None)
+        if not (u_rect and v_rect and callable(u_grip_fn) and callable(v_grip_fn)):
+            return True
+
+        start_idx = getattr(conn, "start_grip_index", 0)
+        end_idx = getattr(conn, "end_grip_index", 0)
+        start_anchor = u_rect.topLeft() + u_grip_fn(start_idx)
+        end_anchor = v_rect.topLeft() + v_grip_fn(end_idx)
+
+        start_pt = path[0]
+        end_pt = path[-1]
+        start_dist = math.hypot(start_pt.x() - start_anchor.x(), start_pt.y() - start_anchor.y())
+        end_dist = math.hypot(end_pt.x() - end_anchor.x(), end_pt.y() - end_anchor.y())
+        return start_dist <= tolerance and end_dist <= tolerance
 
     def validate(self):
         isolated = self._find_isolated()
