@@ -15,6 +15,9 @@ class DummyComponent:
         self._grips = grips
         self.config = {"object": "generic"}
 
+    def parent(self):
+        return None
+
     def get_logical_grip_position(self, idx):
         grip = self._grips[idx]
         width = self.logical_rect.width()

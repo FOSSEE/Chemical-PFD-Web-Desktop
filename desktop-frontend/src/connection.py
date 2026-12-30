@@ -149,11 +149,11 @@ class Connection:
 
         # --- Gather canvas bounds from parent widget ---
         canvas_bounds = QRectF(0, 0, 3000, 2000)  # default
-        if self.start_component and self.start_component.parent():
-            parent = self.start_component.parent()
-            if hasattr(parent, 'logical_size'):
-                sz = parent.logical_size
-                canvas_bounds = QRectF(0, 0, sz.width(), sz.height())
+        parent_fn = getattr(self.start_component, "parent", None) if self.start_component else None
+        parent = parent_fn() if callable(parent_fn) else None
+        if parent is not None and hasattr(parent, 'logical_size'):
+            sz = parent.logical_size
+            canvas_bounds = QRectF(0, 0, sz.width(), sz.height())
                 
         # Inflate canvas bounds by 100px so stub routes near the edge don't fall out of bounds
         canvas_bounds = canvas_bounds.adjusted(-100, -100, 100, 100)
